@@ -12,6 +12,7 @@
   ルール：金額・回数・月数・コース名など具体的なことは書かない（チラシ・説明会で伝える。岩瀬さん 2026-11-22）
 
   更新履歴:
+  v3.5 (2026-11-22) ボタン4つ（体験レッスンを見る×2・Instagram・公式LINE）を別タブで開く（target=_blank）。押すと「〜を別のタブで開いています…」のぐるぐる、3秒かこのタブに戻ったら消える（岩瀬さん）
   v3.4 (2026-11-22) アレンジ写真の下「講師のアレンジ作品から」→「ただ作るだけじゃなく、味と見た目にもこだわる。」、「ひとりにしません」→「習いっぱなしにしません」。
                     教室の段に、オンラインレッスンの手元カメラの画面（Zoom録画 2026-10-03 の 89分28秒・手元だけ。先生の顔の小窓は岩瀬さんの指示で外した）を追加（岩瀬さん）
   v3.3 (2026-11-22) 最初の画面から講師の写真・肩書・名前を外した（講師紹介の段にあるため）。「ここなら、こうなります」→「Maison de IMABAYASHIなら、」。
@@ -175,7 +176,7 @@ footer small{display:block;font-family:var(--gothic);font-size:12px;color:var(--
       <p class="eyebrow">生米シフォン ＆ パンの教室</p>
       <h1>アレンジ力で、<br><span class="accent">自分だけのレシピ</span>を。</h1>
       <p class="place">福岡市東区の教室 ／ オンライン</p>
-      <a class="cta js-wait" href="https://script.google.com/macros/s/AKfycbwivZ7qkjNERolD8J8IjSU9VpDlhqqy_Qez90_Q__n2DzMOWSv_uj2tFa4l7vMIfkMkVw/exec?p=taiken&amp;openExternalBrowser=1">体験レッスンを見る</a>
+      <a class="cta js-wait" href="https://script.google.com/macros/s/AKfycbwivZ7qkjNERolD8J8IjSU9VpDlhqqy_Qez90_Q__n2DzMOWSv_uj2tFa4l7vMIfkMkVw/exec?p=taiken&amp;openExternalBrowser=1" target="_blank" rel="noopener">体験レッスンを見る</a>
       <p class="cta-note">いま募集中の日程と、カレンダーが見られます</p>
     </div>
   </div>
@@ -299,10 +300,10 @@ footer small{display:block;font-family:var(--gothic);font-size:12px;color:var(--
     <p class="sec-latin">Trial Lesson</p>
     <h2>まずは、体験レッスンから</h2>
     <p class="lead" style="text-align:center">一度、一緒に焼いてみませんか。</p>
-    <a class="cta js-wait" href="https://script.google.com/macros/s/AKfycbwivZ7qkjNERolD8J8IjSU9VpDlhqqy_Qez90_Q__n2DzMOWSv_uj2tFa4l7vMIfkMkVw/exec?p=taiken&amp;openExternalBrowser=1">体験レッスンを見る</a>
+    <a class="cta js-wait" href="https://script.google.com/macros/s/AKfycbwivZ7qkjNERolD8J8IjSU9VpDlhqqy_Qez90_Q__n2DzMOWSv_uj2tFa4l7vMIfkMkVw/exec?p=taiken&amp;openExternalBrowser=1" target="_blank" rel="noopener">体験レッスンを見る</a>
     <div class="links">
-      <a class="sub-btn" href="https://www.instagram.com/mieko.imabayashi/">Instagram</a>
-      <a class="sub-btn" href="https://lin.ee/SgvBHs4">公式LINE</a>
+      <a class="sub-btn js-wait" href="https://www.instagram.com/mieko.imabayashi/" target="_blank" rel="noopener">Instagram</a>
+      <a class="sub-btn js-wait" href="https://lin.ee/SgvBHs4" target="_blank" rel="noopener">公式LINE</a>
     </div>
   </div>
 </div>
@@ -312,15 +313,26 @@ footer small{display:block;font-family:var(--gothic);font-size:12px;color:var(--
   <small>© 2026 Maison de IMABAYASHI<br>写真・文章の無断転載はご遠慮ください</small>
 </footer>
 
-<div id="wait" role="status" aria-live="polite"><div class="spin"></div><p>体験レッスンのページを開いています…</p></div>
+<div id="wait" role="status" aria-live="polite"><div class="spin"></div><p id="wait-msg">別のタブで開いています…</p></div>
 
 <script>
-// 体験レッスンのページ（GAS）は開くまで数秒かかるので、押したらぐるぐるを出す
+// ボタンはすべて別のタブで開く。押したらぐるぐるを出し、このページは数秒で元に戻す
+// （このページは開いたまま残るので、ぐるぐるを出しっぱなしにしない）
+var waitBox = document.getElementById('wait');
+var waitMsg = document.getElementById('wait-msg');
+var waitTimer = null;
+function hideWait(){ waitBox.classList.remove('on'); if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; } }
 document.querySelectorAll('.js-wait').forEach(function(a){
-  a.addEventListener('click',function(){ document.getElementById('wait').classList.add('on'); });
+  a.addEventListener('click',function(){
+    waitMsg.textContent = '「' + a.textContent.trim() + '」を別のタブで開いています…';
+    waitBox.classList.add('on');
+    if (waitTimer) clearTimeout(waitTimer);
+    waitTimer = setTimeout(hideWait, 3000);
+  });
 });
-// 戻るボタンで戻ってきたときは、ぐるぐるを消す
-window.addEventListener('pageshow',function(){ document.getElementById('wait').classList.remove('on'); });
+// このタブに戻ってきたとき・戻るボタンで戻ったときも消す
+document.addEventListener('visibilitychange',function(){ if (document.visibilityState === 'visible') hideWait(); });
+window.addEventListener('pageshow',hideWait);
 </script>
 </body>
 </html>

@@ -12,6 +12,8 @@
   ルール：金額・回数・月数・コース名など具体的なことは書かない（チラシ・説明会で伝える。岩瀬さん 2026-11-22）
 
   更新履歴:
+  v3.6 (2026-11-22) 開くのが遅い（岩瀬さん）→ 日本語のWeb書体（BIZ UDP明朝・ゴシック、約1.6MB・67ファイル）をやめ、スマホの書体（ヒラギノ／Noto など）に。
+                    英字の Cormorant だけ残す。最初の写真を軽く（254KB→181KB・幅900px）。旧写真は versions/images_annai_v3.5/
   v3.5 (2026-11-22) ボタン4つ（体験レッスンを見る×2・Instagram・公式LINE）を別タブで開く（target=_blank）。押すと「〜を別のタブで開いています…」のぐるぐる、3秒かこのタブに戻ったら消える（岩瀬さん）
   v3.4 (2026-11-22) アレンジ写真の下「講師のアレンジ作品から」→「ただ作るだけじゃなく、味と見た目にもこだわる。」、「ひとりにしません」→「習いっぱなしにしません」。
                     教室の段に、オンラインレッスンの手元カメラの画面（Zoom録画 2026-10-03 の 89分28秒・手元だけ。先生の顔の小窓は岩瀬さんの指示で外した）を追加（岩瀬さん）
@@ -31,13 +33,14 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<!-- 日本語はスマホに入っている書体で出す（Webの日本語書体は約1.6MBあり、電波が弱いと開くまで10秒かかったため）。英字の飾り文字だけ読み込む -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#B02E2C; --gold:#C9A66B; --gold-deep:#8A6B3A;
   --ink:#2B2B2B; --muted:#6B6B6B; --paper:#F7F4EE; --rule:#D9CFC0; --white:#FFFFFF;
-  --mincho:"BIZ UDPMincho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
-  --gothic:"BIZ UDPGothic","Yu Gothic","YuGothic","Hiragino Sans",sans-serif;
+  --mincho:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;
+  --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP","Meiryo",sans-serif;
   --latin:"Cormorant Garamond","Times New Roman",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -169,7 +172,7 @@ footer small{display:block;font-family:var(--gothic);font-size:12px;color:var(--
   <!-- ① はじめの画面 -->
   <div class="hero">
     <div class="hero-photo-box">
-      <img class="hero-photo" src="images/annai/hero_kocha.jpg" alt="紅茶とクリームチーズの生米シフォン" width="1100" height="1375">
+      <img class="hero-photo" src="images/annai/hero_kocha.jpg" alt="紅茶とクリームチーズの生米シフォン" width="900" height="1125" fetchpriority="high">
       <p class="hero-badge">お米から作る<br><strong>飲み物いらずの口どけ</strong></p>
     </div>
     <div class="hero-text">

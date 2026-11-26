@@ -12,6 +12,9 @@
   ルール：金額・回数・月数・コース名など具体的なことは書かない（チラシ・説明会で伝える。岩瀬さん 2026-11-22）
 
   更新履歴:
+  v3.7 (2026-11-27) 「教室は、こんな感じです」の教室の写真を、先生からもらった大きい写真3枚に（岩瀬さん・掲載許可あり・案A）。
+                    大きく1枚（2人で成形・16:10）＋下に小さく2枚並べる（キッチン／メレンゲ・正方形、電卓とチラシは切り落とし）。
+                    旧写真（2025年米粉パンLPの lesson2.png・435×273）は versions/images_annai_v3.6/
   v3.6 (2026-11-22) 開くのが遅い（岩瀬さん）→ 日本語のWeb書体（BIZ UDP明朝・ゴシック、約1.6MB・67ファイル）をやめ、スマホの書体（ヒラギノ／Noto など）に。
                     英字の Cormorant だけ残す。最初の写真を軽く（254KB→181KB・幅900px）。旧写真は versions/images_annai_v3.5/
   v3.5 (2026-11-22) ボタン4つ（体験レッスンを見る×2・Instagram・公式LINE）を別タブで開く（target=_blank）。押すと「〜を別のタブで開いています…」のぐるぐる、3秒かこのタブに戻ったら消える（岩瀬さん）
@@ -100,6 +103,9 @@ p.lead + p.lead{margin-top:12px}
   font-family:var(--gothic);font-weight:700;font-size:16px;line-height:32px;text-align:center}
 .answer li b{color:var(--ink)}
 .room{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;margin-bottom:18px}
+/* 教室の写真：大きい1枚の下に小さく2枚 */
+.room-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-10px 0 18px}
+.room-pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
 
 /* 考え方：アレンジの写真3枚 */
 .arrange{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0 6px}
@@ -211,7 +217,11 @@ footer small{display:block;font-family:var(--gothic);font-size:12px;color:var(--
   <section>
     <p class="sec-latin">Our Kitchen</p>
     <h2>教室は、<br>こんな感じです</h2>
-    <img class="room" src="images/annai/classroom.jpg" alt="教室でパンの生地を伸ばす受講生の方たち" width="435" height="273" loading="lazy">
+    <img class="room" src="images/annai/classroom.jpg" alt="教室で、天板に並べたパンに卵を塗る受講生の方たち" width="1000" height="625" loading="lazy">
+    <div class="room-pair">
+      <img src="images/annai/classroom2.jpg" alt="教室のキッチンで、生地を切り分けて成形する受講生の方たち" width="600" height="600" loading="lazy">
+      <img src="images/annai/classroom3.jpg" alt="教室で、メレンゲを泡立てる受講生の方たち" width="600" height="600" loading="lazy">
+    </div>
     <p class="lead">先生の手元がすぐそこに見える、少人数の教室です。分からないことは、その場で聞いてOK。</p>
     <img class="room" src="images/annai/online_hands.jpg" alt="オンラインレッスンで、先生の手元をカメラで映しているところ（メレンゲと生地を合わせる）" width="1000" height="588" loading="lazy" style="margin-top:22px;margin-bottom:8px">
     <p class="caption" style="margin-bottom:18px">オンラインレッスンの画面から</p>
